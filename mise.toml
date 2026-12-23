@@ -138,6 +138,10 @@ run = "bun apps/docs/scripts/diagrams.ts"
 description = "Rewrite the brand images not built with the site (README banner, social preview, favicons)"
 run = "bun apps/docs/scripts/brand-images.ts"
 
+[tasks."readme-assets"]
+description = "Draw the README's section cards and diagram (.github/assets/*.svg), light and dark"
+run = "bun apps/docs/scripts/readme-assets.ts"
+
 [tasks."github:setup"]
 description = "Maintainers: apply the GitHub repository settings (topics, security, Actions, main ruleset); safe to re-run"
 run = "bun scripts/github-setup.ts"
