@@ -203,6 +203,8 @@ The build makes every width in AVIF, WebP and JPG plus a blurred placeholder, an
 
 After changing the mascot art in `app/assets/brand`, run `mise run brand`. It rewrites the images that are not built with the site: the link-preview master, the README banner, the GitHub social preview and the web app's favicon.
 
+The README's section cards and its "How it works" diagram are drawn by `apps/docs/scripts/readme-assets.ts`, from the web UI's color tokens, this site's fonts and the brand mark. After changing one of those, a README heading or what the diagram shows, edit the script, run `mise run readme-assets` and copy the new words to the image's `alt` in `README.md`. A test fails when the files, the script and the README do not match.
+
 ### Diagrams
 
 The architecture diagrams are made with [Archify](https://github.com/tt-a1i/archify), which renders a JSON description of a diagram (architecture, sequence, lifecycle, data flow, ERD, tree…) to a checked, standalone HTML viewer. Each diagram has its source in `apps/docs/diagrams-src/<name>/candidate.json`: its type, nodes and relationships, and the lines of code each node is drawn from, pinned to a commit in `meta.repository.revision`.
