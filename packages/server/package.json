@@ -18,7 +18,7 @@
     "pino": "10.4.0"
   },
   "devDependencies": {
-    "@opentelemetry/sdk-trace": "3.1.1",
-    "fflate": "0.8.3"
+    "@opentelemetry/sdk-trace": "3.1.2",
+    "fflate": "0.8.4"
   }
 }
