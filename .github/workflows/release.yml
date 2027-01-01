@@ -75,12 +75,12 @@ jobs:
           lfs: true
 
       # Tools (Bun) at the versions pinned in mise.toml.
-      - uses: jdx/mise-action@v5.2.8
+      - uses: jdx/mise-action@v5.7.0
         with:
           install_args: bun
 
       # Trusted publishing needs npm 11.5.1 or newer, which ships with Node 24.
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -101,7 +101,7 @@ jobs:
       # Version Packages pull request was just merged) it runs `publish`. Private packages are
       # skipped, so nothing is published until a package sets "private": false.
       - name: Create Version Packages PR or publish
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         # changesets/action v2: the inputs are pr-title, commit-message and publish-script, and the token
         # comes from the github-token input (default: github.token), not the GITHUB_TOKEN env var.
         with:
@@ -318,7 +318,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.sha }}
       # Tools (Bun) at the versions pinned in mise.toml.
-      - uses: jdx/mise-action@v5.2.8
+      - uses: jdx/mise-action@v5.7.0
         with:
           install_args: bun
 
@@ -408,7 +408,7 @@ jobs:
           ref: ${{ needs.release.outputs.sha }}
 
       # Tools at the versions pinned in mise.toml: Bun, and nfpm for the .deb and .rpm.
-      - uses: jdx/mise-action@v5.2.8
+      - uses: jdx/mise-action@v5.7.0
         with:
           install_args: bun nfpm
 
@@ -514,7 +514,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.sha }}
 
-      - uses: jdx/mise-action@v5.2.8
+      - uses: jdx/mise-action@v5.7.0
         with:
           install_args: bun
 
@@ -579,7 +579,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.sha }}
 
-      - uses: jdx/mise-action@v5.2.8
+      - uses: jdx/mise-action@v5.7.0
         if: steps.token.outputs.present == 'true'
         with:
           install_args: bun
@@ -650,7 +650,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.sha }}
 
-      - uses: jdx/mise-action@v5.2.8
+      - uses: jdx/mise-action@v5.7.0
         if: steps.key.outputs.present == 'true'
         with:
           install_args: bun
